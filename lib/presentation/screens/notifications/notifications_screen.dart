@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../data/models/booking_model.dart';
 import '../../../logic/cubit/Wallet/wallet_cubit.dart';
+import '../../../logic/cubit/notifications/notification_state.dart';
+import '../../../logic/cubit/notifications/notifications_cubit.dart';
 import '../../../logic/cubit/profile/booking_cubit.dart';
-import '../../../logic/cubit/profile/booking_state.dart';
-import '../../widgets/home_card.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
-class OwnerNotificationsScreen extends StatelessWidget {
-  const OwnerNotificationsScreen({super.key});
+class NotificationsScreen extends StatelessWidget {
+  const NotificationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,125 +17,78 @@ class OwnerNotificationsScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: Colors.white,
-        title: Text(
-          t.notifications,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-      ),
-      body: BlocBuilder<BookingCubit, BookingState>(
+      body: BlocBuilder<NotificationCubit, NotificationState>(
         builder: (context, state) {
-          if (state is BookingLoading) {
-            return const Center(child: CircularProgressIndicator());
+          if (state is NotificationInitial ||
+              (state is NotificationLoaded && state.notifications.isEmpty)) {
+            return Center(
+              child: Text(
+                t.noNotifications,
+                style: TextStyle(color: theme.hintColor),
+              ),
+            );
           }
 
-          if (state is BookingLoaded) {
-            final pending = state.bookings
-                .where((b) => b.status == 'pendingOwner')
-                .toList();
-
-            if (pending.isEmpty) {
-              return Center(
-                child: Text(
-                  t.noNotifications,
-                  style: TextStyle(fontSize: 16, color: theme.hintColor),
-                ),
-              );
-            }
+          if (state is NotificationLoaded) {
+            final walletCubit = context.read<WalletCubit>();
+            final bookingCubit = context.read<BookingCubit>();
+            final notifications = state.notifications;
 
             return ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: pending.length,
+              itemCount: notifications.length,
               itemBuilder: (context, i) {
-                final booking = pending[i];
-                final wallet = context.read<WalletCubit>();
+                final n = notifications[i];
+                Color cardColor;
+
+                if (n.status == "accepted") {
+                  cardColor = Colors.green.shade50;
+                } else if (n.status == "rejected") {
+                  cardColor = Colors.red.shade50;
+                } else {
+                  cardColor = theme.cardColor;
+                }
 
                 return Card(
-                  elevation: 4,
-                  color: theme.cardColor,
-                  margin: const EdgeInsets.only(bottom: 20),
+                  margin: const EdgeInsets.only(bottom: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      children: [
-                        // 🏠 عرض تفاصيل المنزل
-                        HomeCard(home: booking.home),
-                        const SizedBox(height: 10),
-
-                        // 💵 معلومات الحجز
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "${t.price}: ${booking.totalPrice} \$",
-                              style: TextStyle(
-                                color: Colors.green.shade700,
-                                fontWeight: FontWeight.bold,
-                              ),
+                  color: cardColor,
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundImage: NetworkImage(
+                        n.sender.imageUrl ??
+                            "https://via.placeholder.com/100x100",
+                      ),
+                    ),
+                    title: Text(
+                      n.title,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 4.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(n.message),
+                          const SizedBox(height: 4),
+                          Text(
+                            "${t.date}: ${n.date.toLocal()}".split('.')[0],
+                            style: TextStyle(
+                              color: theme.hintColor,
+                              fontSize: 12,
                             ),
-                            Text(
-                              "${t.from}: ${booking.from.toString().split(' ')[0]}",
-                              style: TextStyle(color: theme.hintColor),
-                            ),
-                            Text(
-                              "${t.to}: ${booking.to.toString().split(' ')[0]}",
-                              style: TextStyle(color: theme.hintColor),
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // 🟢🟥 أزرار الموافقة والرفض
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            AppPrimaryButton(
-                              label: t.accept,
-                              color: Colors.green,
-                              icon: Icons.check_circle_outline,
-                              onPressed: () {
-                                context.read<BookingCubit>().approveBooking(
-                                  booking.id,
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(t.bookingApproved),
-                                    backgroundColor: Colors.green,
-                                  ),
-                                );
-                              },
-                            ),
-                            PrimaryButton(
-                              text: t.reject,
-                              color: Colors.redAccent,
-                              icon: Icons.cancel_outlined,
-                              onPressed: () {
-                                // عند الرفض: إلغاء الحجز + استرجاع المال
-                                context.read<BookingCubit>().cancelBooking(
-                                  booking.id,
-                                );
-                                wallet.addFunds(booking.totalPrice);
-
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(t.bookingRejected),
-                                    backgroundColor: Colors.redAccent,
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    trailing: _buildNotificationActions(
+                      context,
+                      n,
+                      walletCubit,
+                      bookingCubit,
+                      t,
                     ),
                   ),
                 );
@@ -142,17 +96,101 @@ class OwnerNotificationsScreen extends StatelessWidget {
             );
           }
 
-          if (state is BookingError) {
-            return Center(
-              child: Text(
-                state.message,
-                style: TextStyle(color: Colors.redAccent),
-              ),
-            );
-          }
-
-          return const SizedBox();
+          return const SizedBox.shrink();
         },
+      ),
+    );
+  }
+
+  /// ✅ الأزرار باستخدام AppActionButton من widgets
+  Widget _buildNotificationActions(
+    BuildContext context,
+    dynamic notification,
+    WalletCubit walletCubit,
+    BookingCubit bookingCubit,
+    AppLocalizations t,
+  ) {
+    final notificationCubit = context.read<NotificationCubit>();
+
+    // 🟡 إشعار بانتظار الموافقة
+    if (notification.status == "pending") {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // ✅ زر القبول
+          AppActionButton(
+            label: t.accept,
+            icon: Icons.check_circle,
+            color: Colors.green,
+            onPressed: () {
+              // تغيير الحالة إلى "مقبول"
+              notificationCubit.approveNotification(notification, context);
+
+              // إضافة الحجز إلى قسم الحجوزات الحالية
+              bookingCubit.addBooking(
+                Booking(
+                  id: DateTime.now().millisecondsSinceEpoch.toString(),
+                  home: notification.home,
+                  startDate: DateTime.now(),
+                  endDate: DateTime.now().add(const Duration(days: 3)),
+                  totalPrice: notification.home.pricePerDay.toDouble(),
+                  status: "current",
+                ),
+              );
+
+              // إرسال إشعار للمستأجر بأن الحجز تمت الموافقة عليه
+              notificationCubit.sendNotificationToUser(
+                context: context,
+                sender: notification.receiver, // المالك
+                receiver: notification.sender, // المستأجر
+                home: notification.home,
+              );
+
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(t.bookingApproved)));
+            },
+          ),
+          const SizedBox(width: 8),
+
+          // ❌ زر الرفض
+          AppActionButton(
+            label: t.reject,
+            icon: Icons.cancel,
+            color: Colors.redAccent,
+            onPressed: () {
+              notificationCubit.rejectNotification(
+                notification,
+                walletCubit,
+                notification.home.pricePerDay.toDouble(),
+                context,
+              );
+
+              // إرسال إشعار بالرفض إلى المستأجر
+              notificationCubit.sendNotificationToUser(
+                context: context,
+                sender: notification.receiver,
+                receiver: notification.sender,
+                home: notification.home,
+              );
+
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(t.bookingRejected)));
+            },
+          ),
+        ],
+      );
+    }
+
+    // 🟢 أو 🔴 عرض الحالة فقط إن كانت مقبولة أو مرفوضة
+    return Text(
+      notification.status == "accepted" ? t.bookingApproved : t.bookingRejected,
+      style: TextStyle(
+        color: notification.status == "accepted"
+            ? Colors.green
+            : Colors.redAccent,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

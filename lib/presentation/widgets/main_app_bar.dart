@@ -64,8 +64,8 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
         return t.home;
       case 'favorites':
         return t.favorites;
-      case 'chat':
-        return t.chat;
+      case 'Notification':
+        return t.notifications;
       case 'profile':
         return t.myProfile;
       default:

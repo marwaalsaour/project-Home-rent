@@ -4,10 +4,10 @@ import '../../../core/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../logic/cubit/navigation/nav_cubit.dart';
 import '../../screens/home/home_screen.dart';
-import '../../screens/chat/chat_screen.dart';
 import '../../screens/profile/profile_screen.dart';
 import '../../widgets/main_app_bar.dart';
 import '../favorite/favorite_screen.dart';
+import '../notifications/notifications_screen.dart';
 
 class MainLayout extends StatelessWidget {
   const MainLayout({super.key});
@@ -25,11 +25,10 @@ class MainLayout extends StatelessWidget {
           final screens = [
             HomeScreen(),
             FavoriteScreen(),
-            ChatScreen(),
+            NotificationsScreen(),
             ProfileScreen(),
           ];
 
-          // 🎨 ألوان الوضع الليلي والنهاري
           final isDark = theme.brightness == Brightness.dark;
           final bgColor = isDark ? const Color(0xFF102A43) : Colors.white;
           final iconActive = isDark ? AppTheme.lightBlue : AppTheme.darkBlue;
@@ -40,16 +39,13 @@ class MainLayout extends StatelessWidget {
           final List<String> appBarKeys = [
             t.home,
             t.favorites,
-            t.chat,
+            t.notifications,
             t.profile,
           ];
           return Scaffold(
             backgroundColor: theme.scaffoldBackgroundColor,
 
-            appBar: MainAppBar(
-              translationKey:
-                  appBarKeys[index], // سيتغير العنوان تلقائياً مع تغير index
-            ),
+            appBar: MainAppBar(translationKey: appBarKeys[index]),
             body: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
               child: screens[index],
@@ -89,7 +85,7 @@ class MainLayout extends StatelessWidget {
                     inactiveColor: iconInactive,
                   ),
                   _buildNavItem(
-                    icon: Icons.chat_bubble_outline_rounded,
+                    icon: Icons.notifications_none_outlined,
                     index: 2,
                     current: index,
                     onTap: () => cubit.changePage(2),

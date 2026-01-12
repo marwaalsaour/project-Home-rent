@@ -267,7 +267,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifications => 'الإشعارات';
 
   @override
-  String get noNotifications => 'لا توجد طلبات حجز جديدة';
+  String get noNotifications => 'لا توجد إشعارات جديدة';
 
   @override
   String get accept => 'قبول';
@@ -279,8 +279,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get price => 'السعر';
 
   @override
-  String get bookingApproved => 'تمت الموافقة على الحجز بنجاح ✅';
+  String get bookingApproved => 'تمت الموافقة على الحجز ✅';
 
   @override
-  String get bookingRejected => 'تم رفض الحجز واسترجاع المبلغ 💰';
+  String get bookingRejected => 'تم رفض الحجز ❌';
+
+  @override
+  String get contactOwner => 'الاتصال بالمالك';
+
+  @override
+  String get totalPrice => 'السعر الاجمالي';
+
+  @override
+  String get ok => 'حسناً';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get newBookingRequest => 'طلب حجز جديد';
+
+  @override
+  String get hasBookedHome => 'قام بحجز المنزل';
+
+  @override
+  String newBookingNotification(Object homeTitle) {
+    return 'تم حجز المنزل $homeTitle';
+  }
+
+  @override
+  String get ownerApprovedYourBooking => 'قام المالك بالموافقة على الحجز';
+
+  @override
+  String get ownerRejectedYourBooking => 'قام المالك برفض الحجز';
 }

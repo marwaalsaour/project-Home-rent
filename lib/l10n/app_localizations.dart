@@ -646,6 +646,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking rejected and amount refunded 💰'**
   String get bookingRejected;
+
+  /// No description provided for @contactOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Owner'**
+  String get contactOwner;
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Price'**
+  String get totalPrice;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @newBookingRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New Booking Request'**
+  String get newBookingRequest;
+
+  /// No description provided for @hasBookedHome.
+  ///
+  /// In en, this message translates to:
+  /// **'has booked your home'**
+  String get hasBookedHome;
+
+  /// No description provided for @newBookingNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'A new booking was made for {homeTitle}'**
+  String newBookingNotification(Object homeTitle);
+
+  /// No description provided for @ownerApprovedYourBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has approved your booking'**
+  String get ownerApprovedYourBooking;
+
+  /// No description provided for @ownerRejectedYourBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has rejected your booking'**
+  String get ownerRejectedYourBooking;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

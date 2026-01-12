@@ -90,7 +90,17 @@
   "reject": "Reject",
   "price": "Price",
   "bookingApproved": "Booking approved successfully ✅",
-  "bookingRejected": "Booking rejected and amount refunded 💰"
+  "bookingRejected": "Booking rejected and amount refunded 💰",
+  "contactOwner": "Contact Owner",
+  "totalPrice": "Total Price",
+  "ok": "Ok",
+  "date": "Date",
+  "newBookingRequest": "New Booking Request",
+  "hasBookedHome": "has booked your home",
+  "newBookingNotification": "A new booking was made for {homeTitle}",
+  "ownerApprovedYourBooking": "The owner has approved your booking",
+  "ownerRejectedYourBooking": "The owner has rejected your booking"
+
 
 
 

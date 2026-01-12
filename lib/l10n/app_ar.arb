@@ -10,7 +10,6 @@
   "birth_date" : "تاريخ الميلاد",
   "password": "كلمة المرور",
   "confirmPassword": "تأكيد كلمة المرور",
-  "phoneNumber": "رقم الهاتف",
   "uploadPhoto": "رفع الصورة",
   "accountType": "نوع الحساب",
   "renter": "مستأجر",
@@ -92,13 +91,23 @@
   "days": "أيام",
   "insufficientFunds": "الرصيد غير كافٍ",
   "day": "يوم",
-  "notifications": "الإشعارات",
-  "noNotifications": "لا توجد طلبات حجز جديدة",
   "accept": "قبول",
   "reject": "رفض",
   "price": "السعر",
-  "bookingApproved": "تمت الموافقة على الحجز بنجاح ✅",
-  "bookingRejected": "تم رفض الحجز واسترجاع المبلغ 💰"
+  "totalPrice": "السعر الاجمالي",
+  "notifications": "الإشعارات",
+  "noNotifications": "لا توجد إشعارات جديدة",
+  "bookingApproved": "تمت الموافقة على الحجز ✅",
+  "bookingRejected": "تم رفض الحجز ❌",
+  "date": "التاريخ",
+  "contactOwner": "الاتصال بالمالك",
+  "phoneNumber": "رقم الهاتف",
+  "ok": "حسناً",
+  "newBookingRequest": "طلب حجز جديد",
+  "hasBookedHome": "قام بحجز المنزل",
+  "newBookingNotification": "تم حجز المنزل {homeTitle}",
+  "ownerApprovedYourBooking": "قام المالك بالموافقة على الحجز",
+  "ownerRejectedYourBooking": "قام المالك برفض الحجز"
 
 
 

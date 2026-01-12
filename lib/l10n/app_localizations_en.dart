@@ -283,4 +283,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingRejected => 'Booking rejected and amount refunded 💰';
+
+  @override
+  String get contactOwner => 'Contact Owner';
+
+  @override
+  String get totalPrice => 'Total Price';
+
+  @override
+  String get ok => 'Ok';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get newBookingRequest => 'New Booking Request';
+
+  @override
+  String get hasBookedHome => 'has booked your home';
+
+  @override
+  String newBookingNotification(Object homeTitle) {
+    return 'A new booking was made for $homeTitle';
+  }
+
+  @override
+  String get ownerApprovedYourBooking => 'The owner has approved your booking';
+
+  @override
+  String get ownerRejectedYourBooking => 'The owner has rejected your booking';
 }
