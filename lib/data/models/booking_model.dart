@@ -1,4 +1,5 @@
 import 'home.dart';
+<<<<<<< HEAD
 import 'user_model.dart';
 
 class Booking {
@@ -14,10 +15,26 @@ class Booking {
     required this.id,
     this.home,
     this.user,
+=======
+
+class Booking {
+  final String id;
+  final Home home;
+  final DateTime startDate;
+  final DateTime endDate;
+  final double totalPrice;
+  String status; // current - past - cancelled
+  double? rating; // ⭐ تقييم المستخدم بعد انتهاء الإقامة
+
+  Booking({
+    required this.id,
+    required this.home,
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
     required this.startDate,
     required this.endDate,
     required this.totalPrice,
     required this.status,
+<<<<<<< HEAD
   });
 
   factory Booking.fromJson(Map<String, dynamic> json) {
@@ -75,3 +92,8 @@ class BookingHome {
   }
 }
 
+=======
+    this.rating,
+  });
+}
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2

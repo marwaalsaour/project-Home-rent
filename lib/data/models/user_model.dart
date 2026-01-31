@@ -1,11 +1,16 @@
+<<<<<<< HEAD
 import 'dart:convert';
 
 class UserModel {
   final int id;
+=======
+class UserModel {
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   final String name;
   final String phone;
   final String? imageUrl;
 
+<<<<<<< HEAD
   UserModel({
     required this.id,
     required this.name,
@@ -54,4 +59,15 @@ class UserModel {
   /// 🟢 استرجاع الكائن من نص JSON
   factory UserModel.fromRawJson(String str) =>
       UserModel.fromJson(jsonDecode(str));
+=======
+  UserModel({required this.name, required this.phone, this.imageUrl});
+
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      name: json['name'],
+      phone: json['phone'],
+      imageUrl: json['image'],
+    );
+  }
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 }

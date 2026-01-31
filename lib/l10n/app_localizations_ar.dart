@@ -33,9 +33,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get last_name => 'الاسم الثاني';
 
   @override
+<<<<<<< HEAD
   String get name => 'الاسم';
 
   @override
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   String get birth_date => 'تاريخ الميلاد';
 
   @override
@@ -315,6 +318,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ownerRejectedYourBooking => 'قام المالك برفض الحجز';
+<<<<<<< HEAD
 
   @override
   String get propertyAdded => 'تم اضافة العقار';
@@ -351,4 +355,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingUpdated => 'تم تحديث الحجز';
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 }

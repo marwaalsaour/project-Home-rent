@@ -7,15 +7,22 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+<<<<<<< HEAD
 import 'package:rent/core/api/api_service.dart';
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 
 import 'package:rent/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
+<<<<<<< HEAD
     final apiService = ApiService();
     await tester.pumpWidget( Rentio(apiService: apiService));
+=======
+    await tester.pumpWidget(const Rentio());
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

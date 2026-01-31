@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'wallet_state.dart';
+<<<<<<< HEAD
 import '../../../core/api/api_service.dart';
 
 class WalletCubit extends Cubit<WalletState> {
@@ -42,4 +43,23 @@ class WalletCubit extends Cubit<WalletState> {
     if (balance < 0) balance = 0;
     emit(WalletUpdated(balance));
   }
+=======
+
+class WalletCubit extends Cubit<WalletState> {
+  double balance = 500.0; // رصيد افتراضي للتجربة
+
+  WalletCubit() : super(WalletUpdated(500.0));
+
+  void addFunds(double amount) {
+    balance += amount;
+    emit(WalletUpdated(balance));
+  }
+
+  void subtractBalance(double amount) {
+    balance -= amount;
+    emit(WalletUpdated(balance));
+  }
+
+  double get currentBalance => balance;
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 }

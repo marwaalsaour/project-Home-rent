@@ -5,7 +5,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../../logic/cubit/home/home_cubit.dart';
 import '../../../logic/cubit/home/home_state.dart';
 import '../../../logic/cubit/favorites/favorite_cubit.dart';
+<<<<<<< HEAD
 import '../../../logic/cubit/profile/profile_cubit.dart';
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 import '../../widgets/home_card.dart';
 import '../../widgets/home_filter_sheet.dart';
 
@@ -27,7 +30,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final t = AppLocalizations.of(context)!;
 
     return BlocProvider(
+<<<<<<< HEAD
       create: (_) => HomeCubit(HomeRepositoryImpl(),context.read<ProfileCubit>())..loadHomes(),
+=======
+      create: (_) => HomeCubit(HomeRepositoryImpl())..loadHomes(),
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
       child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           final cubit = context.read<HomeCubit>();
@@ -179,6 +186,10 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       onPressed: () {
         setState(() => selectedCategory = label);
+<<<<<<< HEAD
+=======
+        cubit.filterByCategory(label);
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
       },
       icon: Icon(icon, size: 20),
       label: Text(label),

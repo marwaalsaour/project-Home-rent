@@ -143,12 +143,15 @@ abstract class AppLocalizations {
   /// **'Last Name'**
   String get last_name;
 
+<<<<<<< HEAD
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
 
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   /// No description provided for @birth_date.
   ///
   /// In en, this message translates to:
@@ -706,6 +709,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The owner has rejected your booking'**
   String get ownerRejectedYourBooking;
+<<<<<<< HEAD
 
   /// No description provided for @propertyAdded.
   ///
@@ -778,6 +782,8 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking Updated'**
   String get bookingUpdated;
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

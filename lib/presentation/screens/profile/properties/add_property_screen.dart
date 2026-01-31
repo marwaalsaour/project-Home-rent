@@ -2,8 +2,15 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+<<<<<<< HEAD
 import '../../../../core/app_theme.dart';
 import '../../../../data/models/home.dart';
+=======
+
+import '../../../../core/app_theme.dart';
+import '../../../../data/models/home.dart';
+import '../../../../data/models/user_model.dart';
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 import '../../../../l10n/app_localizations.dart';
 import '../../../../logic/cubit/home/home_cubit.dart';
 import '../../../widgets/app_widgets.dart';
@@ -24,6 +31,10 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
 
   String? title;
   String? description;
+<<<<<<< HEAD
+=======
+  String? category;
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   String? governorate;
   String? city;
   double? price;
@@ -63,7 +74,18 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
+<<<<<<< HEAD
                   ..._images.map((img) => Image.file(img, width: 100, height: 100, fit: BoxFit.cover)),
+=======
+                  ..._images.map(
+                    (img) => Image.file(
+                      img,
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
                   GestureDetector(
                     onTap: _pickImage,
                     child: Container(
@@ -73,12 +95,23 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
                         border: Border.all(color: theme.dividerColor),
                         borderRadius: BorderRadius.circular(10),
                       ),
+<<<<<<< HEAD
                       child: const Icon(Icons.add_a_photo, color: AppTheme.blue),
+=======
+                      child: const Icon(
+                        Icons.add_a_photo,
+                        color: AppTheme.blue,
+                      ),
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 20),
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
               AppTextField(
                 label: t.listingTitle,
                 initialValue: widget.homeToEdit?.title ?? '',
@@ -90,6 +123,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
                 maxLines: 3,
                 onSaved: (v) => description = v,
               ),
+<<<<<<< HEAD
               AppTextField(
                 label: t.pricePerDay,
                 keyboardType: TextInputType.number,
@@ -133,6 +167,62 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
 
                     context.read<HomeCubit>().refreshHomes();
 
+=======
+              AppDropdownField(
+                label: t.propertyType,
+                value: category,
+                items: ["House", "Apartment", "Villa"],
+                onChanged: (v) => setState(() => category = v),
+              ),
+              AppTextField(
+                label: t.pricePerDay,
+                keyboardType: TextInputType.number,
+                onSaved: (v) => price = double.tryParse(v ?? '0'),
+              ),
+              AppDropdownField(
+                label: t.governorate,
+                value: governorate,
+                items: cityMap.keys.toList(),
+                onChanged: (v) => setState(() {
+                  governorate = v;
+                  city = null;
+                }),
+              ),
+              if (governorate != null)
+                AppDropdownField(
+                  label: t.city,
+                  value: city,
+                  items: cityMap[governorate]!,
+                  onChanged: (v) => setState(() => city = v),
+                ),
+
+              const SizedBox(height: 24),
+              AppPrimaryButton(
+                label: t.save,
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    _formKey.currentState!.save();
+
+                    final newHome = Home(
+                      id: DateTime.now().millisecondsSinceEpoch,
+                      title: title ?? '',
+                      description: description ?? '',
+                      category: category ?? '',
+                      governorate: governorate ?? '',
+                      city: city ?? '',
+                      area: 100,
+                      pricePerDay: price ?? 0,
+                      rating: 0,
+                      images: _images.map((e) => e.path).toList(),
+                      owner: UserModel(
+                        name: "Alex Doe",
+                        phone: "+1 123-456-7890",
+                        imageUrl: "assets/images/user.jpg",
+                      ),
+                    );
+
+                    context.read<HomeCubit>().addHome(newHome);
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
                     Navigator.pop(context);
                   }
                 },

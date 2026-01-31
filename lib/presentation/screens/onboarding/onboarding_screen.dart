@@ -57,7 +57,11 @@ class OnboardingScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
+<<<<<<< HEAD
                       Navigator.pushReplacementNamed(context, '/login');
+=======
+                      Navigator.pushReplacementNamed(context, '/main');
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,

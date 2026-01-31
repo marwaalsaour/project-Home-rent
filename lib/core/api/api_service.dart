@@ -1,22 +1,39 @@
+<<<<<<< HEAD
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:rent/core/storage/auth_storage.dart';
 
 class ApiService {
   static const String baseUrl = "http://192.168.43.234:8000/api/";
+=======
+import 'dart:convert';
+import 'dart:io';
+import 'package:dio/dio.dart';
+
+class ApiService {
+  static const String baseUrl = "http://192.168.50.178:8000/api/";
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 
   final Dio _dio = Dio(
     BaseOptions(
       baseUrl: baseUrl,
+<<<<<<< HEAD
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30  ),
+=======
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 15),
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
       headers: {"Accept": "application/json"},
     ),
   );
 
+<<<<<<< HEAD
 
   // ================== AUTH ==================
 
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   Future<Map<String, dynamic>> registerUser({
     required String first_name,
     required String last_name,
@@ -35,6 +52,7 @@ class ApiService {
       'password': password,
       'password_confirmation': confirmPassword,
       'profile_image': await MultipartFile.fromFile(profile_Image.path),
+<<<<<<< HEAD
       'id_card': await MultipartFile.fromFile(id_card.path),
     });
 
@@ -46,6 +64,13 @@ class ApiService {
         await AuthStorage.saveToken(response.data['token']);
       }
 
+=======
+      'id_card': await MultipartFile.fromFile(profile_Image.path),
+    });
+
+    try {
+      final response = await _dio.post("/register", data: formData);
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
       return response.data;
     } on DioException catch (e) {
       throw Exception(_handleError(e));
@@ -57,6 +82,7 @@ class ApiService {
     required String password,
   }) async {
     try {
+<<<<<<< HEAD
       print("🔗 Sending request to: ${_dio.options.baseUrl}login");
       final response = await _dio.post(
         "login",
@@ -68,6 +94,12 @@ class ApiService {
         await AuthStorage.saveToken(response.data['token']);
       }
 
+=======
+      final response = await _dio.post(
+        "/login",
+        queryParameters: {"phone": phone, "password": password},
+      );
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
       return response.data;
     } on DioException catch (e) {
       throw Exception(_handleError(e));
@@ -76,6 +108,7 @@ class ApiService {
 
   Future<Map<String, dynamic>> logoutUser(String token) async {
     try {
+<<<<<<< HEAD
       final token = await AuthStorage.getToken();
       final response = await _dio.post(
         "logout",
@@ -98,6 +131,10 @@ class ApiService {
       final token = await AuthStorage.getToken();
       final response = await _dio.get(
         "user",
+=======
+      final response = await _dio.post(
+        "/logout",
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       return response.data;
@@ -106,6 +143,7 @@ class ApiService {
     }
   }
 
+<<<<<<< HEAD
   Future<Map<String, dynamic>> updateProfile({
     String? firstName,
     String? lastName,
@@ -475,12 +513,18 @@ class ApiService {
 
 
   // ================== ERROR HANDLER ==================
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   String _handleError(DioException e) {
     if (e.response != null && e.response!.data is Map<String, dynamic>) {
       return e.response!.data['message'] ?? "Server error";
     }
     return e.message ?? "Unknown error";
+<<<<<<< HEAD
 
   }
 
+=======
+  }
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 }

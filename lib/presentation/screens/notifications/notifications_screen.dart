@@ -118,14 +118,18 @@ class NotificationsScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           // ✅ زر القبول
+<<<<<<< HEAD
 
           const SizedBox(width: 8),
 
           // ✅ زر القبول
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
           AppActionButton(
             label: t.accept,
             icon: Icons.check_circle,
             color: Colors.green,
+<<<<<<< HEAD
             onPressed: () async {
               // ✅ تغيير حالة الإشعار إلى "مقبول"
               notificationCubit.approveNotification(notification, context);
@@ -140,6 +144,25 @@ class NotificationsScreen extends StatelessWidget {
               );
 
               // ✅ إرسال إشعار للمستأجر بأن الحجز تمت الموافقة عليه
+=======
+            onPressed: () {
+              // تغيير الحالة إلى "مقبول"
+              notificationCubit.approveNotification(notification, context);
+
+              // إضافة الحجز إلى قسم الحجوزات الحالية
+              bookingCubit.addBooking(
+                Booking(
+                  id: DateTime.now().millisecondsSinceEpoch.toString(),
+                  home: notification.home,
+                  startDate: DateTime.now(),
+                  endDate: DateTime.now().add(const Duration(days: 3)),
+                  totalPrice: notification.home.pricePerDay.toDouble(),
+                  status: "current",
+                ),
+              );
+
+              // إرسال إشعار للمستأجر بأن الحجز تمت الموافقة عليه
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
               notificationCubit.sendNotificationToUser(
                 context: context,
                 sender: notification.receiver, // المالك
@@ -147,12 +170,21 @@ class NotificationsScreen extends StatelessWidget {
                 home: notification.home,
               );
 
+<<<<<<< HEAD
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(t.bookingApproved)),
               );
             },
           ),
 
+=======
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(t.bookingApproved)));
+            },
+          ),
+          const SizedBox(width: 8),
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 
           // ❌ زر الرفض
           AppActionButton(

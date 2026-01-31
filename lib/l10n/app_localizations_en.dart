@@ -33,9 +33,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get last_name => 'Last Name';
 
   @override
+<<<<<<< HEAD
   String get name => 'Name';
 
   @override
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   String get birth_date => 'Birth Date';
 
   @override
@@ -315,6 +318,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ownerRejectedYourBooking => 'The owner has rejected your booking';
+<<<<<<< HEAD
 
   @override
   String get propertyAdded => 'Property Added';
@@ -351,4 +355,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingUpdated => 'Booking Updated';
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 }

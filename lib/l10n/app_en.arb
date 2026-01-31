@@ -7,7 +7,10 @@
   "enterUserId": "Login using your user ID",
   "first_name": "First Name",
   "last_name": "Last Name",
+<<<<<<< HEAD
   "name": "Name",
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   "birth_date": "Birth Date",
   "password": "Password",
   "confirmPassword": "Confirm Password",
@@ -100,6 +103,7 @@
   "hasBookedHome": "has booked your home",
   "newBookingNotification": "A new booking was made for {homeTitle}",
   "ownerApprovedYourBooking": "The owner has approved your booking",
+<<<<<<< HEAD
   "ownerRejectedYourBooking": "The owner has rejected your booking",
   "propertyAdded": "Property Added",
   "currentBooking": "Current Booking",
@@ -113,6 +117,12 @@
       "editBooking": "Edit Booking",
         "updateBooking": "Update Booking",
         "bookingUpdated": "Booking Updated"
+=======
+  "ownerRejectedYourBooking": "The owner has rejected your booking"
+
+
+
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 
 
 

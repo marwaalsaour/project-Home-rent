@@ -2,7 +2,10 @@
     <application
         android:label="rent"
         android:name="${applicationName}"
+<<<<<<< HEAD
         android:usesCleartextTraffic="true"
+=======
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

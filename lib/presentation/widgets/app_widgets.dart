@@ -51,6 +51,10 @@ class FavoriteButton extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
+=======
+/// زر أساسي رئيسي
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 class AppPrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
@@ -91,6 +95,10 @@ class AppPrimaryButton extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
+=======
+/// زر إجراء (يستخدم في أسفل الكاردات)
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 class AppActionButton extends StatelessWidget {
   final String label;
   final IconData icon;
@@ -105,6 +113,10 @@ class AppActionButton extends StatelessWidget {
     required this.onPressed,
   });
 
+<<<<<<< HEAD
+=======
+  /// لإنشاء زر عائم (Floating Button)
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
   factory AppActionButton.fab({
     required IconData icon,
     required String label,
@@ -135,6 +147,10 @@ class AppActionButton extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
+=======
+/// حقل نصي جاهز
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 class AppTextField extends StatelessWidget {
   final String label;
   final String? initialValue;
@@ -171,6 +187,10 @@ class AppTextField extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
+=======
+/// قائمة منسدلة جاهزة
+>>>>>>> 6b1b1f6e40d613b0d99f6360050437f81b11f6d2
 class AppDropdownField extends StatelessWidget {
   final String label;
   final String? value;
